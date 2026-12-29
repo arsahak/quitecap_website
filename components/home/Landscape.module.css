@@ -58,14 +58,14 @@
 }
 /* On a narrow screen the hills move closer to the sun, otherwise there would only be water. */
 @media (max-width: 700px) {
-  .scene {
+  .scene:not([data-small]) {
     height: min(100%, 900px);
-  }
-  .land {
-    transform: translateX(360px) scaleX(0.55);
-  }
-  .sailing {
-    transform: translate(944px, 772px);
+    .land {
+      transform: translateX(360px) scaleX(0.55);
+    }
+    .sailing {
+      transform: translate(944px, 772px);
+    }
   }
 }
 @keyframes rock {

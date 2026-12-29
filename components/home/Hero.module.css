@@ -102,12 +102,24 @@
   .layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 36px;
-    padding-top: 116px;
+    padding-top: 108px;
     padding-bottom: 476px;
     min-height: 0;
+    text-align: center;
+  }
+  /* small enough for "Record your screen," to stay on one line */
+  .words h1 {
+    font-size: clamp(28px, 9vw, 50px);
+  }
+  .words p {
+    margin-inline: auto;
+    text-wrap: balance;
+  }
+  .actions {
+    justify-content: center;
   }
   .window {
-    justify-self: start;
+    justify-self: center;
     width: 100%;
   }
 }

@@ -5,8 +5,9 @@ import styles from "./Landscape.module.css";
  * A lake between hills with a red sun, the record dot of the logo.
  * `--set` on an element around it lets the sun go down: 0 is up, 1 is gone.
  * `id` keeps the gradients of two landscapes on one page apart.
+ * `small` is for a little picture of it, which shows the same on every screen.
  */
-export function Landscape({ id, className = "" }: { id: string; className?: string }) {
+export function Landscape({ id, small, className = "" }: { id: string; small?: boolean; className?: string }) {
   const url = (name: string) => `url(#${id}-${name})`;
   const down = { x1: 0, x2: 0, gradientUnits: "userSpaceOnUse" } as const;
   return (
@@ -14,6 +15,7 @@ export function Landscape({ id, className = "" }: { id: string; className?: stri
       viewBox="0 0 1600 1000"
       preserveAspectRatio="xMidYMax slice"
       aria-hidden="true"
+      data-small={small}
       className={`${styles.scene} ${className}`}
     >
       <defs>

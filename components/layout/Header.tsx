@@ -1,20 +1,13 @@
 "use client";
 
-import Link from "next/link";
+import { Link } from "@/components/shared/Link";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/shared/Icon";
 import { Logo } from "@/components/shared/Logo";
-import { site } from "@/lib/site";
+import { features, links, site } from "@/lib/site";
+import { FeaturesMenu } from "./FeaturesMenu";
 import { ThemeButton } from "./ThemeButton";
 import styles from "./Header.module.css";
-
-const links = [
-  ["/#editing", "Recording"],
-  ["/#screenshots", "Screenshots"],
-  ["/#privacy", "Privacy"],
-  ["/#shortcuts", "Shortcuts"],
-  ["/#questions", "Questions"],
-];
 
 export function Header() {
   const top = useRef<HTMLDivElement>(null);
@@ -32,11 +25,10 @@ export function Header() {
         <div className={`column ${styles.row}`}>
           <Link href="/" className={styles.brand}>
             <Logo />
-            <span>
-              {site.name} <small>by {site.company}</small>
-            </span>
+            <span>{site.name}</span>
           </Link>
           <nav aria-label="Main" className={styles.links}>
+            <FeaturesMenu />
             {links.map(([href, label]) => (
               <Link key={href} href={href}>
                 {label}
@@ -51,6 +43,16 @@ export function Header() {
             <Icon name="menu" />
           </button>
           <nav id="menu" popover="auto" aria-label="Menu" className={styles.menu}>
+            <p className="px-[13px] pt-2 pb-1 text-[14px] text-muted">Features</p>
+            {features.map(({ href, label, icon }) => (
+              <Link key={label} href={href} onClick={(e) => e.currentTarget.closest<HTMLElement>("[popover]")?.hidePopover()} className="flex items-center gap-3">
+                <span className="text-blue">
+                  <Icon name={icon} />
+                </span>
+                {label}
+              </Link>
+            ))}
+            <hr className="mx-[13px] my-1.5 border-line" />
             {links.map(([href, label]) => (
               <Link key={href} href={href} onClick={(e) => e.currentTarget.closest<HTMLElement>("[popover]")?.hidePopover()}>
                 {label}

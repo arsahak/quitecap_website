@@ -27,7 +27,7 @@ const rememberedTheme = `try{if(localStorage.getItem("theme")==="dark")document.
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={onest.variable} suppressHydrationWarning>
+    <html lang="en" className={onest.variable} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: rememberedTheme }} />
       </head>

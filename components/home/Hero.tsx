@@ -33,7 +33,7 @@ export function Hero() {
             <i />
             <span>Science, lesson 4</span>
           </div>
-          <Lesson className={styles.lesson} />
+          <Lesson id="hero-lesson" className={styles.lesson} />
           <Teacher id="hero-teacher" className={styles.teacher} />
         </div>
       </div>

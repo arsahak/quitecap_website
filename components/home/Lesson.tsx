@@ -12,23 +12,26 @@ const Scattered = ({ dots, top, color }: { dots: number[][]; top: number; color:
   </g>
 );
 
-/** What is being recorded on this page: a short lesson, so that there is something to see. */
-export function Lesson({ className = "" }: { className?: string }) {
+/**
+ * What is being recorded on this page: a short lesson, so that there is something to see.
+ * `id` keeps the gradients of two lessons on one page apart.
+ */
+export function Lesson({ id, className = "" }: { id: string; className?: string }) {
   return (
     <svg viewBox="0 0 560 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true" className={`${styles.lesson} ${className}`}>
       <defs>
-        <linearGradient id="lesson-ground" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id={`${id}-ground`} x1="0" y1="0" x2="0" y2="1">
           <stop stopColor="var(--ground-1)" />
           <stop offset=".16" stopColor="var(--ground-2)" />
         </linearGradient>
-        <radialGradient id="lesson-air" gradientUnits="userSpaceOnUse" cx="250" cy="1010" r="870">
+        <radialGradient id={`${id}-air`} gradientUnits="userSpaceOnUse" cx="250" cy="1010" r="870">
           <stop offset=".83" stopColor="var(--blue-light)" stopOpacity=".34" />
           <stop offset="1" stopColor="var(--blue-light)" stopOpacity="0" />
         </radialGradient>
       </defs>
       <rect x="-200" y="-200" width="960" height="730" fill="var(--board)" />
-      <circle cx="250" cy="1010" r="870" fill="url(#lesson-air)" />
-      <circle cx="250" cy="1010" r="722" fill="url(#lesson-ground)" />
+      <circle cx="250" cy="1010" r="870" fill={`url(#${id}-air)`} />
+      <circle cx="250" cy="1010" r="722" fill={`url(#${id}-ground)`} />
       <text x="30" y="54" fontSize="28" fontWeight="600" letterSpacing="-.9" fill="var(--ink)">
         Why is a sunset red?
       </text>
