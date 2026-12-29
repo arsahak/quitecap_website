@@ -1,0 +1,88 @@
+.lesson {
+  --board: light-dark(#ffffff, #1b2440);
+  --ground-1: light-dark(#b9cdf8, #33427a);
+  --ground-2: light-dark(#dfe8fd, #1d2850);
+  --blue-light: light-dark(#3f72ee, #86a7ff);
+  --red-light: light-dark(#e5484d, #f0555c);
+  display: block;
+}
+
+/* Everything that moves here stands still until something around it says "--play: running". */
+.dot,
+.ray,
+.head,
+.eyes,
+.mouth {
+  animation: 4s ease-in-out infinite var(--play, paused);
+}
+.dot {
+  animation-name: drift;
+}
+.ray {
+  stroke-dasharray: 0.07 1.2;
+  stroke-dashoffset: 0.1;
+  animation: travel 2.2s linear infinite var(--play, paused);
+}
+.head {
+  transform-origin: 81px 118px;
+  animation-name: nod;
+  animation-duration: 5.2s;
+}
+.eyes {
+  transform-origin: 81px 79.5px;
+  animation-name: blink;
+  animation-duration: 3.8s;
+}
+.mouth {
+  transform-origin: 81px 92.5px;
+  animation-name: talk;
+  animation-duration: 1.7s;
+}
+
+@keyframes drift {
+  50% {
+    transform: translate(3px, -7px);
+  }
+}
+@keyframes travel {
+  to {
+    stroke-dashoffset: -1.02;
+  }
+}
+@keyframes nod {
+  30% {
+    transform: rotate(1.6deg);
+  }
+  70% {
+    transform: rotate(-1.8deg);
+  }
+}
+@keyframes blink {
+  0%,
+  46%,
+  54%,
+  100% {
+    transform: none;
+  }
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes talk {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: scale(0.8, 0.45);
+  }
+  40% {
+    transform: scale(0.9, 1.15);
+  }
+  60% {
+    transform: scale(0.78, 0.6);
+  }
+  80% {
+    transform: scale(0.95, 1.05);
+  }
+}

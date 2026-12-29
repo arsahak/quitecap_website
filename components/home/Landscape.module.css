@@ -1,0 +1,79 @@
+.scene {
+  --sky-1: light-dark(#8db3ff, #0a1230);
+  --sky-2: light-dark(#b7d0ff, #17255a);
+  --sky-3: light-dark(#e3ecff, #34457f);
+  --sky-4: light-dark(#fbeeea, #8d5f83);
+  --evening-1: light-dark(#7d95e8, #070c22);
+  --evening-2: light-dark(#d9c8ee, #241f4d);
+  --evening-3: light-dark(#ffbfa6, #7c3f63);
+  --glow: light-dark(#ff8f86, #ff5d63);
+  --sun: light-dark(#e5484d, #f0555c);
+  --far-1: light-dark(#a9c2f5, #3a4c86);
+  --far-2: light-dark(#d5e1fb, #5a5f98);
+  --middle-1: light-dark(#7d9fea, #25356a);
+  --middle-2: light-dark(#bfd1f8, #3d4c86);
+  --near-1: light-dark(#4a72cf, #141f45);
+  --near-2: light-dark(#86a5ea, #22305f);
+  --pine: light-dark(#3a60bd, #0e1735);
+  --water-1: light-dark(#dfe9ff, #54588f);
+  --water-2: light-dark(#9dbcfb, #22305f);
+  --water-3: light-dark(#6f98f0, #0d1533);
+  --wave: light-dark(rgb(255 255 255 / 0.5), rgb(185 200 255 / 0.16));
+  --sail: light-dark(#ffffff, #cdd8ff);
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* The sun follows the clock in small steps while recording, and comes back up softly afterwards. */
+.sun,
+.evening,
+.glitter {
+  transition: var(--set-time, 1.4s var(--out));
+  transition-property: transform, opacity;
+}
+.sun {
+  transform: translateY(calc(var(--set, 0) * 100px));
+}
+.evening {
+  opacity: var(--set, 0);
+}
+.glitter {
+  opacity: calc(1 - var(--set, 0) * 0.85);
+}
+.stars {
+  opacity: 0;
+}
+:global([data-theme="dark"]) .stars {
+  opacity: 0.8;
+}
+.sailing {
+  transform: translate(1062px, 772px);
+}
+.boat {
+  transform-origin: 0 6px;
+  animation: rock 7s ease-in-out infinite;
+}
+/* On a narrow screen the hills move closer to the sun, otherwise there would only be water. */
+@media (max-width: 700px) {
+  .scene {
+    height: min(100%, 900px);
+  }
+  .land {
+    transform: translateX(360px) scaleX(0.55);
+  }
+  .sailing {
+    transform: translate(944px, 772px);
+  }
+}
+@keyframes rock {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.8deg);
+  }
+}

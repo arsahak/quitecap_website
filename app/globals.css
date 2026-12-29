@@ -1,26 +1,127 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where([data-theme="dark"] *));
+
+/*
+ * A calm blue landscape by day, the same one at night.
+ * Blue is for what is chosen or can be pressed, red only for recording.
+ */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light;
+  --paper: light-dark(#ffffff, #0d1323);
+  --panel: light-dark(#f2f6fd, #151d33);
+  --raised: light-dark(#ffffff, #1e2845);
+  --ink: light-dark(#15203b, #edf1fb);
+  --muted: light-dark(#546079, #a4aec9);
+  --line: light-dark(#e2e8f3, #242e4a);
+  --blue: light-dark(#2f60e2, #7ea0ff);
+  --blue-hover: light-dark(#2551c8, #97b3ff);
+  --on-blue: light-dark(#ffffff, #0c1430);
+  --tint: light-dark(#e6eeff, #2d3d72);
+  --tint-ink: light-dark(#2350c4, #c6d5ff);
+  --red: light-dark(#dc3f47, #f0555c);
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* the free space left and right of the column */
+  --side: 34px;
+}
+@media (max-width: 700px) {
+  :root {
+    --side: 22px;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-raised: var(--raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-blue: var(--blue);
+  --color-blue-hover: var(--blue-hover);
+  --color-on-blue: var(--on-blue);
+  --color-tint: var(--tint);
+  --color-tint-ink: var(--tint-ink);
+  --color-red: var(--red);
+  --font-sans: var(--font-onest);
+  --ease-out: var(--out);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 88px;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
+}
+
+/* The column everything stands in. */
+@utility column {
+  width: min(100% - 2 * var(--side), 1240px);
+  margin-inline: auto;
+}
+@utility h2 {
+  font-size: clamp(32px, 3.9vw, 52px);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 50px;
+    padding: 0 clamp(17px, 5.4vw, 24px);
+    border-radius: 15px;
+    background: var(--blue);
+    color: var(--on-blue);
+    font-weight: 600;
+    transition:
+      background-color 0.15s,
+      scale 0.3s var(--out);
+    &:hover {
+      background: var(--blue-hover);
+    }
+    &:active {
+      scale: 0.97;
+    }
+  }
+  .button.quiet {
+    background: color-mix(in srgb, var(--raised) 62%, transparent);
+    color: var(--ink);
+    &:hover {
+      background: var(--raised);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  ::before,
+  ::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    transition: none !important;
+    animation: none !important;
+  }
 }
