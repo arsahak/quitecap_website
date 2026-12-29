@@ -4,7 +4,7 @@ import { Link } from "@/components/shared/Link";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/shared/Icon";
 import { Logo } from "@/components/shared/Logo";
-import { features, links, site } from "@/lib/site";
+import { features, links } from "@/lib/site";
 import { FeaturesMenu } from "./FeaturesMenu";
 import { ThemeButton } from "./ThemeButton";
 import styles from "./Header.module.css";
@@ -25,7 +25,6 @@ export function Header() {
         <div className={`column ${styles.row}`}>
           <Link href="/" className={styles.brand}>
             <Logo />
-            <span>{site.name}</span>
           </Link>
           <nav aria-label="Main" className={styles.links}>
             <FeaturesMenu />

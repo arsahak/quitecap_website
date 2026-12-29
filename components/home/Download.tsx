@@ -14,12 +14,17 @@ export function Download() {
         </p>
       </div>
       <ul className="sunset grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-4">
-        {downloads.map(({ system, file, type, needs }) => (
+        {downloads.map(({ system, file, type, needs, other }) => (
           <li key={system} className="flex flex-col justify-between gap-5 rounded-[28px] bg-panel p-2 pt-5 sm:gap-7 sm:pt-7">
-            <div className="flex items-center justify-between gap-4 px-4 sm:px-6 max-[350px]:flex-col max-[350px]:items-start md:max-lg:flex-col md:max-lg:items-start">
+            <div className={`flex items-center justify-between gap-4 px-4 sm:px-6 md:max-lg:flex-col md:max-lg:items-start ${file ? "max-sm:flex-col max-sm:items-stretch" : "max-[350px]:flex-col max-[350px]:items-start"}`}>
               <div>
                 <h3 className="text-[26px] leading-tight font-semibold tracking-tight">{system}</h3>
                 <p className="mt-1 text-[15px] leading-snug text-pretty text-muted">{needs}</p>
+                {other?.file && (
+                  <a href={other.file} className="mt-0.5 inline-block rounded-sm text-[15px] leading-snug text-blue underline decoration-current/35 underline-offset-4 transition-colors hover:text-blue-hover hover:decoration-current">
+                    {other.label}
+                  </a>
+                )}
               </div>
               {file ? (
                 <a href={file} className="button flex-none gap-2" aria-label={`Download for ${system}`}>
@@ -33,6 +38,16 @@ export function Download() {
           </li>
         ))}
       </ul>
+      {ready && (
+        <dl className="mt-6 grid grid-cols-1 gap-x-4 gap-y-5 text-[15px] leading-normal md:grid-cols-2">
+          {downloads.map(({ system, first }) => (
+            <div key={system} className="px-6 sm:px-8">
+              <dt className="font-semibold">The first time on {system === "Mac" ? "a Mac" : system}</dt>
+              <dd className="mt-1 max-w-[34em] text-pretty text-muted">{first}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </section>
   );
 }

@@ -20,6 +20,14 @@
   --tint: light-dark(#e6eeff, #2d3d72);
   --tint-ink: light-dark(#2350c4, #c6d5ff);
   --red: light-dark(#dc3f47, #f0555c);
+  /* the logo: its dark letters, and its blues from light to deep */
+  --logo: #15203b;
+  --logo-1: #4a80f5;
+  --logo-2: #3a6cf0;
+  --logo-3: #2f60e2;
+  --logo-4: #2a58d6;
+  --logo-5: #2652cc;
+  --logo-6: #1d45bd;
   --out: cubic-bezier(0.22, 1, 0.36, 1);
   /* the free space left and right of the column */
   --side: 34px;
@@ -31,6 +39,17 @@
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
+  @apply logo-on-dark;
+}
+/* On dark the blues are lighter, or the letters would sink into it. */
+@utility logo-on-dark {
+  --logo: #ffffff;
+  --logo-1: #8fb0ff;
+  --logo-2: #7ea2ff;
+  --logo-3: #6e96ff;
+  --logo-4: #5c88fa;
+  --logo-5: #5c88fa;
+  --logo-6: #4f7df5;
 }
 
 @theme inline {

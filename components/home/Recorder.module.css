@@ -14,7 +14,7 @@
   --set-time: 0.25s linear;
 }
 
-/* The corners from the logo. They only ever move by transform, so nothing around them shifts. */
+/* The corners of a viewfinder. They only ever move by transform, so nothing around them shifts. */
 .frame {
   position: absolute;
   inset: 0;

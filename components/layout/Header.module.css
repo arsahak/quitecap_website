@@ -36,13 +36,21 @@
   height: 66px;
 }
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 11px;
   margin-right: auto;
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+  border-radius: 6px;
+}
+/* The tail of the p hangs below the line; the letters themselves stand in the middle. */
+.brand svg {
+  translate: 0 7%;
+}
+/* Over the blue sky by day its blues are a step deeper, to stand out from it. */
+:global(:root:not([data-theme="dark"])) .header:not([data-scrolled]) .brand {
+  --logo-1: #3567e8;
+  --logo-2: #2a58d6;
+  --logo-3: #2350cc;
+  --logo-4: #1f49c2;
+  --logo-5: #1b40ae;
+  --logo-6: #17379a;
 }
 .links {
   display: flex;
@@ -118,8 +126,14 @@
   .row {
     gap: 0;
   }
-  .brand {
-    gap: 9px;
+  .brand svg {
+    width: auto;
+    height: 26px;
+  }
+}
+@media (max-width: 340px) {
+  .brand svg {
+    height: 21px;
   }
 }
 @media (max-width: 520px) {

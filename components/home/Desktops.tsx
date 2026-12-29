@@ -1,5 +1,6 @@
 import Image, { type StaticImageData } from "next/image";
 import type { ReactNode } from "react";
+import { Mark } from "@/components/shared/Logo";
 import { Landscape } from "./Landscape";
 import icon from "./pictures/icon.webp";
 import macDark from "./pictures/mac-dark.webp";
@@ -145,10 +146,7 @@ function Mac() {
           <span key={menu}>{menu}</span>
         ))}
         <span className="ml-auto flex items-center gap-[1.5cqw]">
-          <Sign className="size-[2cqw]">
-            <path d="M3 7V5a2 2 0 0 1 2-2h2M13 3h2a2 2 0 0 1 2 2v2M17 13v2a2 2 0 0 1-2 2h-2M7 17H5a2 2 0 0 1-2-2v-2" />
-            <circle cx="10" cy="10" r="2.4" fill="currentColor" />
-          </Sign>
+          <Mark className="size-[2cqw]" />
           <Sign box="0 0 27 14" className="h-[1.4cqw]">
             <rect x="1" y="1" width="22" height="12" rx="3.5" strokeWidth="1.3" opacity=".6" />
             <rect x="3.2" y="3.2" width="14.5" height="7.6" rx="1.8" fill="currentColor" stroke="none" />

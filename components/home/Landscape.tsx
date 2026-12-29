@@ -2,7 +2,7 @@ import { glitter, hills, pines, stars, waves } from "./landscape-shapes";
 import styles from "./Landscape.module.css";
 
 /**
- * A lake between hills with a red sun, the record dot of the logo.
+ * A lake between hills with a red sun, the record dot of the app.
  * `--set` on an element around it lets the sun go down: 0 is up, 1 is gone.
  * `id` keeps the gradients of two landscapes on one page apart.
  * `small` is for a little picture of it, which shows the same on every screen.

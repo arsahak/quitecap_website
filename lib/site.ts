@@ -6,7 +6,7 @@ export const site = {
   company: "Quitesolution",
   companyUrl: "https://quitesolution.com",
   /** The public address of this website. Share pictures and search engines need it. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://quitecap.quitesolution.com",
   title: "Quitecap: screen recorder and screenshots for Mac and Windows",
   description:
     "Record your screen, your voice and your webcam on Mac and Windows, and take screenshots you can draw on. Everything stays on your own computer.",
@@ -23,12 +23,16 @@ export const features = [
   { href: "/#shortcuts", label: "Shortcuts", text: "Start and stop from any app", icon: "keyboard" },
 ] as const;
 
-/** The other parts of the page the menu leads to. */
-export const links = [
+/** The first version has no plans to choose from. `true` brings the prices back, on the page and in the menu. */
+export const showPricing: boolean = false;
+
+/** Where else the menu leads. */
+export const links: (readonly [href: string, label: string])[] = [
   ["/#privacy", "Privacy"],
-  ["/#pricing", "Pricing"],
+  ...(showPricing ? [["/#pricing", "Pricing"] as const] : []),
   ["/#questions", "Questions"],
-] as const;
+  ["/blog", "Blog"],
+];
 
 /**
  * What Quitecap costs, in taka. A plan without a `link` says "Coming soon":
@@ -64,10 +68,28 @@ export const plans: { name: string; price: number; period: string; link: string 
 ];
 
 /**
- * The installers. Put the link of the file in `file` once it is published;
- * until then the page says "Coming soon" instead of offering a dead link.
+ * The installers lie on the server in `/var/www/quitecap/assets`, next to the website, and nginx hands them out.
+ * They are not in this repository, so the links lead nowhere on `localhost`. For a new version, put its files
+ * there first and then change `site.version`. `false` makes the page say "Coming soon" instead.
  */
-export const downloads: { system: string; file: string | null; type: string; needs: string }[] = [
-  { system: "Mac", file: null, type: ".dmg", needs: "macOS 13 or newer, Apple silicon" },
-  { system: "Windows", file: null, type: ".exe", needs: "Windows 10 or 11, 64-bit" },
+const released: boolean = true;
+const installer = (name: string) => (released ? `/assets/Quitecap-${site.version}-${name}` : null);
+
+/** `first` is what people meet when they open the app for the first time, because the installers are not signed yet. */
+export const downloads: { system: string; file: string | null; type: string; needs: string; other?: { label: string; file: string | null }; first: string }[] = [
+  {
+    system: "Mac",
+    file: installer("mac-arm64.dmg"),
+    type: ".dmg",
+    needs: "macOS 13 or newer, Apple silicon",
+    other: { label: "Download for Intel Macs", file: installer("mac-x64.dmg") },
+    first: "The Mac says it cannot check Quitecap. Click Done, then choose Open Anyway in System Settings under Privacy & Security.",
+  },
+  {
+    system: "Windows",
+    file: installer("win-x64.exe"),
+    type: ".exe",
+    needs: "Windows 10 or 11, 64-bit",
+    first: "Windows may say that it protected your PC. Click More info, then Run anyway.",
+  },
 ];

@@ -1,14 +1,19 @@
-import type { Metadata } from "next";
+import type { Metadata, ResolvingMetadata } from "next";
 import { Link } from "@/components/shared/Link";
 import { Landscape } from "@/components/home/Landscape";
+import { site } from "@/lib/site";
 
 const description = "Short guides to recording lessons and demos, and to taking screenshots that explain themselves.";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description,
-  openGraph: { title: "Quitecap blog", description, url: "./" },
-};
+/** What a page says about sharing replaces all the layout says, so the picture has to be taken over from there. */
+export async function generateMetadata(_: PageProps<"/blog">, parent: ResolvingMetadata): Promise<Metadata> {
+  const images = (await parent).openGraph?.images ?? [];
+  return {
+    title: "Blog",
+    description,
+    openGraph: { type: "website", siteName: site.name, title: `${site.name} blog`, description, url: "./", images },
+  };
+}
 
 /** There are no posts yet, and the page says so. Once there are, their list takes the place of the second sentence. */
 export default function Blog() {

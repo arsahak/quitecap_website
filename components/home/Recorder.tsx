@@ -21,7 +21,7 @@ const clock = (ms: number) => `${two(Math.floor(ms / 60_000))}:${two(Math.floor(
 function boxFor(mode: Mode, root: HTMLElement): Box {
   const desk = root.getBoundingClientRect();
   const target = mode === "screen" ? desk : root.querySelector(`[data-frame="${mode}"]`)!.getBoundingClientRect();
-  // They stand a little outside; around the sun they keep the proportions of the logo.
+  // They stand a little outside; around the sun they leave more room.
   const gap = mode === "area" ? target.width * 0.55 : mode === "window" ? 10 : desk.x > 10 ? 9 : 5;
   return { x: target.x - desk.x - gap, y: target.y - desk.y - gap, w: target.width + 2 * gap, h: target.height + 2 * gap };
 }

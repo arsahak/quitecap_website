@@ -102,8 +102,8 @@ export function AppDemo({ webcam }: { webcam: ReactNode }) {
   return (
     <div className="grid overflow-hidden rounded-[22px] bg-panel text-[15px] shadow-window grid-cols-1 lg:grid-cols-[208px_minmax(0,1fr)]">
       <div className="flex flex-col p-2 lg:p-3">
-        <p className="hidden items-center gap-3 px-3 pt-3 pb-5 text-[16px] font-semibold lg:flex">
-          <Logo size={24} /> Quitecap
+        <p className="hidden px-3 pt-3 pb-5 lg:block">
+          <Logo height={27} />
         </p>
         <div role="group" aria-label="Pages of the app" className="grid grid-cols-4 gap-1 lg:grid-cols-1">
           {pages.map(([id, label, icon]) => (

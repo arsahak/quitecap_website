@@ -7,6 +7,7 @@ import { Privacy } from "@/components/home/Privacy";
 import { Questions } from "@/components/home/Questions";
 import { Screenshots } from "@/components/home/Screenshots";
 import { Shortcuts } from "@/components/home/Shortcuts";
+import { showPricing } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -17,7 +18,7 @@ export default function Home() {
       <Screenshots />
       <Privacy />
       <Shortcuts />
-      <Pricing />
+      {showPricing && <Pricing />}
       <Questions />
       <Download />
     </main>

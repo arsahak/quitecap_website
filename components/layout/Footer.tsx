@@ -28,7 +28,7 @@ const groups: { title: string; links: (readonly [href: string, label: string])[]
 /** The sun is down: the lake at night, in the light theme too. So the colours in here are always those of the dark theme. */
 export function Footer() {
   return (
-    <footer className="relative isolate m-2 overflow-hidden rounded-3xl bg-linear-to-b from-[#0a1230] to-[#26366f] text-ink [--blue:#7ea0ff] [--ink:#edf1fb] [--muted:#a4aec9] [--red:#f0555c] [--side:14px] sm:m-3.5 sm:rounded-[28px] sm:[--side:20px]">
+    <footer className="logo-on-dark relative isolate m-2 overflow-hidden rounded-3xl bg-linear-to-b from-[#0a1230] to-[#26366f] text-ink [--blue:#7ea0ff] [--ink:#edf1fb] [--muted:#a4aec9] [--red:#f0555c] [--side:14px] sm:m-3.5 sm:rounded-[28px] sm:[--side:20px]">
       {/* The stars stay below the words, in the free sky above the hills. */}
       <svg viewBox="0 60 1600 330" preserveAspectRatio="xMaxYMin slice" fill="#fff" aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-1 h-[190px] w-full opacity-75 sm:h-[clamp(190px,18vw,290px)]">
         {stars.map(([x, y, r]) => (
@@ -45,8 +45,8 @@ export function Footer() {
       <div className="column pt-12 pb-[180px] sm:pt-[clamp(56px,6vw,84px)] sm:pb-[clamp(190px,18vw,290px)]">
         <div className="grid gap-x-14 gap-y-10 max-lg:text-center lg:grid-cols-[minmax(0,1fr)_minmax(0,1.12fr)]">
           <div>
-            <Link href="/" className="inline-flex items-center gap-3 rounded-lg text-[22px] font-semibold tracking-tight">
-              <Logo size={30} /> {site.name}
+            <Link href="/" className="inline-block rounded-md">
+              <Logo height={38} />
             </Link>
             <p className="mt-4 max-w-[24em] text-pretty text-muted max-lg:mx-auto max-lg:max-w-[28em] max-lg:text-balance">
               Record your screen, your voice and your webcam on Mac and Windows. Everything stays on your own computer.
