@@ -10,7 +10,7 @@ export const site = {
   title: "Quitecap: screen recorder and screenshots for Mac and Windows",
   description:
     "Record your screen, your voice and your webcam on Mac and Windows, and take screenshots you can draw on. Everything stays on your own computer.",
-  version: "0.1.0",
+  version: "0.2.0",
 };
 
 /** What the app can do, for the menu in the header. Each one leads to the part of the page that shows it. */
